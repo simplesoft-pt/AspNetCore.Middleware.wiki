@@ -1,0 +1,8 @@
+# ASP.NET Core - Middleware
+Collection of utility middleware for ASP.NET Core 2+ applications.
+
+## Documentation
+Check the rest of the documentation for more details:
+* SimpleSoftMiddleware - the core middleware class, offering utility methods, behaviors and options that will be shared across all implementations;
+* MetadataMiddleware - exposes application metadata for getting the environment, version and other properties. Also helpful as an _is alive_ endpoint;
+* MetadataMiddleware - middleware that exposes an endpoint for checking the application status, being examples, testing the connection to a database or another HTTP service. Helpful as an endpoint for monitoring;

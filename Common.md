@@ -37,3 +37,23 @@ new SimpleSoftMiddlewareOptions
     BeforeInvoke = BeforeInvoke.IsLocalOrHasAnyRole("admin")
 };
 ```
+
+## AfterInvoke (v1.1.0+)
+
+This event is triggered after the middleware executes (if allowed by the event `BeforeInvoke`) and can be used by setting the property `SimpleSoftMiddlewareOptions.AfterInvoke`.
+
+Lets assume you wanted to add some extra logging when the middleware completed:
+
+```csharp
+new SimpleSoftMiddlewareOptions
+{
+    AfterInvoke = ctx =>
+    {
+        ctx.RequestServices.GetRequiredService<ILogger<SimpleSoftMiddleware>>()
+            .LogDebug("Response returned to the client");
+        return Task.CompletedTask;
+    }
+};
+```
+
+_Remarks:_ Remember the response to the client was already started by the middleware, so what you can do here is very limited without causing an error and aborting anything being sent.
